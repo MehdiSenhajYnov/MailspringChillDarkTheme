@@ -3,10 +3,21 @@
 .column-ThreadList,
 .toolbar-ThreadList {
   height: 100%;
-  background: #1d1d21;
-  border-left: 1px solid fade(@border-color-divider, 75%);
-  border-right: 1px solid fade(@border-color-divider, 75%);
-  border-bottom: 1px solid @border-color-primary;
+  background: rgba(29, 29, 33, 0.44);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.column-ThreadList .thread-list,
+.column-ThreadList .list-container,
+.column-ThreadList .list-rows {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.column-ThreadList .list-container .list-rows {
+  background-image: none !important;
 }
 
 body.platform-linux .toolbar-ThreadList .item-container .key-commands-region.thread-search-bar {
@@ -20,8 +31,8 @@ body.platform-linux .toolbar-ThreadList .item-container .key-commands-region.thr
   padding-right: 14px;
   line-height: 42px;
   border-radius: 14px;
-  background: mix(@background-primary, @white, 3%);
-  box-shadow: inset 0 0 0 1px fade(@border-color-divider, 65%);
+  background: rgba(17, 17, 20, 0.52);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   z-index: 110;
 }
 
@@ -51,8 +62,9 @@ body.fullscreen.platform-linux .toolbar-ThreadList .item-container .key-commands
   height: 18px;
 }
 
+.list-container .list-item,
 .list-tabular .list-tabular-item {
-  background-color: darken(@background-primary, 1%);
+  background-color: rgba(30, 30, 34, 0.26);
   border-bottom: 1px solid fade(@list-border, 40%) !important;
   border-left: 0;
 }
@@ -62,7 +74,7 @@ body.fullscreen.platform-linux .toolbar-ThreadList .item-container .key-commands
 }
 
 .thread-list .list-item {
-  background-color: darken(@background-primary, 1%);
+  background-color: rgba(30, 30, 34, 0.26);
   border-bottom: 1px solid fade(@list-border, 40%);
   line-height: 64px !important;
 }
@@ -284,14 +296,17 @@ body.fullscreen .thread-list.thread-list-wide .list-item .list-column-Date {
   overflow: visible;
 }
 
+.list-container .list-item:hover,
 .thread-list .list-item:hover {
-  background: fade(@background-tertiary, 28%);
+  background: rgba(59, 59, 61, 0.38);
 }
 
+.list-container .list-item.selected,
+.list-container .list-item.focused,
 .thread-list .list-item.selected,
 .thread-list .list-item.focused,
 .thread-list.handler-split .list-item.selected {
-  background: mix(@accent-primary, @background-primary, 10%);
+  background: rgba(53, 132, 228, 0.36);
 }
 
 .thread-list-narrow .list-tabular-item {
