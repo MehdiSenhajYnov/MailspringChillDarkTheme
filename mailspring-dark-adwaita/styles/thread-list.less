@@ -1,0 +1,432 @@
+@import 'ui-variables';
+
+.column-ThreadList,
+.toolbar-ThreadList {
+  height: 100%;
+  background: #1d1d21;
+  border-left: 1px solid fade(@border-color-divider, 75%);
+  border-right: 1px solid fade(@border-color-divider, 75%);
+  border-bottom: 1px solid @border-color-primary;
+}
+
+body.platform-linux .toolbar-ThreadList .item-container .key-commands-region.thread-search-bar {
+  flex: 0 0 auto;
+  width: min(720px, calc(100% - 160px));
+  min-width: 260px;
+  max-width: 720px;
+  height: 42px;
+  margin: 0 auto 0 8px;
+  padding-left: 14px;
+  padding-right: 14px;
+  line-height: 42px;
+  border-radius: 14px;
+  background: mix(@background-primary, @white, 3%);
+  box-shadow: inset 0 0 0 1px fade(@border-color-divider, 65%);
+  z-index: 110;
+}
+
+body.window-maximized.platform-linux .toolbar-ThreadList .item-container .key-commands-region.thread-search-bar,
+body.fullscreen.platform-linux .toolbar-ThreadList .item-container .key-commands-region.thread-search-bar {
+  width: min(820px, calc(100% - 176px));
+  max-width: 820px;
+}
+
+.toolbar-ThreadList .item-container .key-commands-region.focused.thread-search-bar {
+  border-radius: 14px 14px 0 0;
+  box-shadow: inset 0 0 0 1px fade(@accent-primary, 45%);
+}
+
+.toolbar-ThreadList .item-container .suggestions {
+  top: 42px;
+  border-radius: 0 0 14px 14px;
+}
+
+.toolbar-ThreadList .thread-search-bar .search-accessory {
+  width: 17px;
+  height: 17px;
+}
+
+.toolbar-ThreadList .thread-search-bar .search-accessory.clear {
+  width: 18px;
+  height: 18px;
+}
+
+.list-tabular .list-tabular-item {
+  background-color: darken(@background-primary, 1%);
+  border-bottom: 1px solid fade(@list-border, 40%) !important;
+  border-left: 0;
+}
+
+.list-tabular .list-tabular-item.keyboard-cursor {
+  border-left: 2px solid fade(@accent-primary, 65%);
+}
+
+.thread-list .list-item {
+  background-color: darken(@background-primary, 1%);
+  border-bottom: 1px solid fade(@list-border, 40%);
+  line-height: 64px !important;
+}
+
+body.window-maximized .thread-list .list-item,
+body.fullscreen .thread-list .list-item {
+  line-height: 70px !important;
+}
+
+.thread-list.thread-list-wide .list-item .list-column-Check,
+.thread-list.thread-list-wide .list-item .list-column-State,
+.thread-list.thread-list-wide .list-item .list-column-Participants,
+.thread-list.thread-list-wide .list-item .list-column-Message,
+.thread-list.thread-list-wide .list-item .list-column-Date {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+}
+
+body.window-maximized .thread-list.thread-list-wide .list-item .list-column-Check,
+body.window-maximized .thread-list.thread-list-wide .list-item .list-column-State,
+body.window-maximized .thread-list.thread-list-wide .list-item .list-column-Participants,
+body.window-maximized .thread-list.thread-list-wide .list-item .list-column-Message,
+body.window-maximized .thread-list.thread-list-wide .list-item .list-column-Date,
+body.fullscreen .thread-list.thread-list-wide .list-item .list-column-Check,
+body.fullscreen .thread-list.thread-list-wide .list-item .list-column-State,
+body.fullscreen .thread-list.thread-list-wide .list-item .list-column-Participants,
+body.fullscreen .thread-list.thread-list-wide .list-item .list-column-Message,
+body.fullscreen .thread-list.thread-list-wide .list-item .list-column-Date {
+  min-height: 70px;
+}
+
+.thread-list.thread-list-wide .list-item .list-column-Check {
+  width: 34px !important;
+  min-width: 34px !important;
+  padding: 0 0 0 14px !important;
+  justify-content: center;
+  overflow: visible;
+}
+
+.thread-list.thread-list-wide .list-item > .list-column:nth-child(2) {
+  width: 48px !important;
+  min-width: 48px !important;
+  padding: 0 12px 0 0 !important;
+  justify-content: center;
+  overflow: visible;
+}
+
+.thread-list.thread-list-wide .list-item .list-column-Participants {
+  width: 224px !important;
+  min-width: 224px !important;
+  padding-right: 24px;
+}
+
+body.window-maximized .thread-list.thread-list-wide .list-item .list-column-Participants,
+body.fullscreen .thread-list.thread-list-wide .list-item .list-column-Participants {
+  width: 248px !important;
+  min-width: 248px !important;
+}
+
+.thread-list.thread-list-wide .list-item .list-column-Message {
+  min-width: 0;
+  padding-right: 28px;
+}
+
+.thread-list.thread-list-wide .list-item .list-column-Date {
+  width: 120px !important;
+  min-width: 120px !important;
+  justify-content: flex-end;
+  padding: 0 24px 0 18px !important;
+  overflow: visible;
+}
+
+body.window-maximized .thread-list.thread-list-wide .list-item .list-column-Date,
+body.fullscreen .thread-list.thread-list-wide .list-item .list-column-Date {
+  width: 132px !important;
+  min-width: 132px !important;
+  padding-right: 28px !important;
+}
+
+.thread-list.thread-list-wide .list-item .list-column-HoverActions {
+  display: none !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+}
+
+.thread-list .list-item .checkmark {
+  position: static !important;
+  padding: 0 !important;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.thread-list .list-item:hover .checkmark,
+.thread-list .list-item.selected .checkmark,
+.thread-list .list-item.focused .checkmark {
+  opacity: 1;
+  transform: none;
+}
+
+.thread-list .list-item .checkmark .inner {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1px solid fade(@text-color, 18%);
+  background: fade(@background-primary, 34%);
+  box-shadow: none;
+  background-size: 10px 8px;
+}
+
+.thread-list .list-item:hover .checkmark .inner,
+.thread-list .list-item.focused .checkmark .inner {
+  border-color: fade(@text-color, 32%);
+}
+
+.list-tabular .list-tabular-item.selected .checkmark .inner,
+.list-tabular .list-tabular-item.selected.focused .checkmark .inner {
+  background-color: @accent-primary;
+  background-image: url(images/thread-list/checkbox-checkmark@2x.png);
+  border: none;
+}
+
+.thread-list.thread-list-wide .list-item > .list-column:nth-child(2) > :not(.thread-injected-icons) {
+  display: none !important;
+}
+
+.thread-list.thread-list-wide .list-item > .list-column:nth-child(2) .thread-injected-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  width: 34px;
+  min-height: 34px;
+}
+
+.thread-list.thread-list-wide .list-item > .list-column:nth-child(2) .thread-injected-icons > :not(.thread-avatar) {
+  display: none !important;
+}
+
+.thread-list.thread-list-wide .list-item > .list-column:nth-child(2) .thread-avatar {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  margin: 0 !important;
+  transform: none !important;
+  line-height: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px fade(@border-color-divider, 45%);
+  position: relative;
+  top: -1px;
+}
+
+.thread-list.thread-list-wide .list-item > .list-column:nth-child(2) .thread-avatar > img,
+.thread-list.thread-list-wide .list-item > .list-column:nth-child(2) .thread-avatar > div {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.thread-list.thread-list-wide .list-item > .list-column:nth-child(2) .open-tracking-icon,
+.thread-list.thread-list-wide .list-item > .list-column:nth-child(2) .mail-important-icon,
+.thread-list.thread-list-wide .list-item > .list-column:nth-child(2) .thread-icon {
+  display: none !important;
+}
+
+.thread-list .participants {
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+  min-width: 0;
+}
+
+.thread-list .details {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+.thread-list .details .subject {
+  font-size: 15px;
+  line-height: 1.25;
+  padding-right: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  color: fade(@text-color, 82%);
+}
+
+.thread-list .details .snippet {
+  display: none;
+}
+
+.thread-list .thread-injected-mail-labels,
+.thread-list .details .mail-label,
+.thread-list-narrow .snippet-and-labels {
+  display: none !important;
+}
+
+.thread-list .timestamp {
+  font-size: 13px;
+  min-width: 88px;
+  opacity: 0.58;
+  letter-spacing: 0.03em;
+  text-align: right;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.thread-list .list-item:hover {
+  background: fade(@background-tertiary, 28%);
+}
+
+.thread-list .list-item.selected,
+.thread-list .list-item.focused,
+.thread-list.handler-split .list-item.selected {
+  background: mix(@accent-primary, @background-primary, 10%);
+}
+
+.thread-list-narrow .list-tabular-item {
+  line-height: normal !important;
+}
+
+.thread-list-narrow .list-item {
+  min-height: 88px;
+}
+
+.thread-list-narrow .list-column-Item {
+  padding: 0 18px 0 16px !important;
+}
+
+.thread-list-narrow .icons-column {
+  width: 42px;
+  min-width: 42px;
+  margin-right: 14px;
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  z-index: auto !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.thread-list-narrow .icons-column .thread-icon,
+.thread-list-narrow .icons-column .mail-important-icon,
+.thread-list-narrow .icons-column .open-tracking-icon {
+  display: none !important;
+}
+
+.thread-list-narrow .icons-column .thread-injected-icons {
+  width: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thread-list-narrow .icons-column .thread-injected-icons > :not(.thread-avatar) {
+  display: none !important;
+}
+
+.thread-list-narrow .icons-column .thread-avatar {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  position: static !important;
+  margin: 0 !important;
+  transform: none !important;
+  line-height: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px fade(@border-color-divider, 45%);
+  position: relative;
+  top: -1px;
+}
+
+.thread-list-narrow .icons-column .thread-avatar > img,
+.thread-list-narrow .icons-column .thread-avatar > div {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.thread-list-narrow .thread-info-column {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.thread-list-narrow .participants-wrapper {
+  min-height: 0;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.thread-list-narrow .subject,
+.thread-list-narrow .participants-wrapper,
+.thread-list-narrow .snippet-and-labels {
+  margin-left: 0 !important;
+}
+
+.thread-list-narrow .participants,
+.thread-list-narrow .subject {
+  font-size: 14px;
+  line-height: 1.28;
+}
+
+.thread-list-narrow .subject {
+  margin-right: 0;
+}
+
+.thread-list-narrow .snippet-and-labels,
+.thread-list-narrow .thread-injected-mail-labels {
+  display: none !important;
+}
+
+@media (max-width: 1180px) {
+  body.platform-linux .toolbar-ThreadList .item-container .key-commands-region.thread-search-bar {
+    width: calc(100% - 150px);
+    min-width: 220px;
+    margin-left: 6px;
+  }
+}
+
+@media (max-width: 980px) {
+  body.platform-linux .toolbar-ThreadList .item-container .key-commands-region.thread-search-bar {
+    width: calc(100% - 136px);
+    min-width: 180px;
+    margin-left: 0;
+  }
+
+  .thread-list.thread-list-wide .list-item .list-column-Participants {
+    width: 196px !important;
+    min-width: 196px !important;
+    padding-right: 18px;
+  }
+
+  .thread-list.thread-list-wide .list-item .list-column-Date {
+    width: 104px !important;
+    min-width: 104px !important;
+    padding-right: 18px !important;
+  }
+}
